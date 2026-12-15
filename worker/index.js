@@ -9,14 +9,17 @@
  * number of reviews. The API key stays on the server as a Cloudflare secret
  * (GOOGLE_PLACES_API_KEY) and is never sent to the browser.
  *
- * Answers are kept in Cloudflare's cache for a few hours, so Google is asked only
- * a few times a day. That keeps the cost inside Google's free monthly allowance.
+ * Answers are kept in Cloudflare's cache until the next Sunday, 00:00 Phnom Penh time.
+ * The first visit on or after each Sunday asks Google again, so the numbers update
+ * once a week and the cost stays inside Google's free monthly allowance.
  */
 
 const RATING_PATH = "/api/google-rating";
 const PLACES_ENDPOINT = "https://places.googleapis.com/v1/places/";
 const FIELD_MASK = "rating,userRatingCount";
-const CACHE_SECONDS = 6 * 60 * 60;
+const REFRESH_WEEKDAY = 0; // Sunday (0 = Sunday ... 6 = Saturday)
+const SHOP_UTC_OFFSET_HOURS = 7; // Phnom Penh (ICT, no daylight saving)
+const MIN_CACHE_SECONDS = 60;
 const GOOGLE_TIMEOUT_MS = 5000;
 
 export default {
@@ -59,7 +62,7 @@ async function handleGoogleRating(request, env, ctx) {
   }
 
   const response = json(data, 200, {
-    "Cache-Control": "public, max-age=" + CACHE_SECONDS,
+    "Cache-Control": "public, max-age=" + secondsUntilNextRefresh(new Date()),
   });
   ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
@@ -95,6 +98,26 @@ async function fetchPlaceRating(placeId, apiKey) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Seconds from `now` until the next refresh: Sunday 00:00 in Phnom Penh.
+ * Exported for tests.
+ */
+export function secondsUntilNextRefresh(now) {
+  const offsetMs = SHOP_UTC_OFFSET_HOURS * 60 * 60 * 1000;
+  const local = new Date(now.getTime() + offsetMs); // read with getUTC* = shop's local time
+
+  let daysAhead = (REFRESH_WEEKDAY - local.getUTCDay() + 7) % 7;
+  if (daysAhead === 0) daysAhead = 7; // already Sunday: next refresh is next Sunday
+
+  const nextLocalMidnight = Date.UTC(
+    local.getUTCFullYear(),
+    local.getUTCMonth(),
+    local.getUTCDate() + daysAhead
+  );
+  const seconds = Math.floor((nextLocalMidnight - local.getTime()) / 1000);
+  return Math.max(MIN_CACHE_SECONDS, seconds);
 }
 
 function json(body, status, extraHeaders) {
