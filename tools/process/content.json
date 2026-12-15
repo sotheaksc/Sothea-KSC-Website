@@ -1,0 +1,293 @@
+{
+  "_note": "Content for the 'Our process' blog page and homepage section. Edit text here, then run: python tools/process/build.py",
+  "title": {
+    "en": "From silver grain to finished piece",
+    "km": "ពីគ្រាប់ប្រាក់ ដល់ស្នាដៃ"
+  },
+  "eyebrow": {
+    "en": "Our process",
+    "km": "ដំណើរការរបស់យើង"
+  },
+  "metaDescription": "How Khmer silver is made by hand: from 99.99% silver grain, melted into a bar, pressed into a sheet, cut, shaped, joined and carved line by line. Workshop photos from 1995 to 2000.",
+  "intro": {
+    "en": "Every piece in our shop begins as loose grains of pure silver. These film photos, taken between 1995 and 2000, follow the Khmer silversmiths who make our pieces through every step: melting the grains into a bar, pressing the bar into a sheet, cutting and shaping it, joining the parts, and finally carving the pattern by hand, line by line.",
+    "km": "គ្រប់ស្នាដៃនៅក្នុងហាងរបស់យើង ចាប់ផ្តើមពីគ្រាប់ប្រាក់សុទ្ធ។ រូបថតទាំងនេះ ថតនៅចន្លោះឆ្នាំ 1995 ដល់ 2000 បង្ហាញពីជាងប្រាក់ខ្មែរ ដែលធ្វើស្នាដៃរបស់យើង គ្រប់ដំណាក់កាល៖ រំលាយគ្រាប់ប្រាក់ជាដុំ សង្កត់ដុំប្រាក់ជាបន្ទះ កាត់ និងធ្វើរាង ផ្គុំផ្នែកនីមួយៗ ហើយចុងក្រោយឆ្លាក់លំនាំដោយដៃ ម្តងមួយបន្ទាត់ៗ។"
+  },
+  "homeText": {
+    "en": "Grain, bar, sheet, then many hours of carving by hand. Film photos from our silversmiths' workshops, 1995 to 2000.",
+    "km": "គ្រាប់ប្រាក់ ដុំប្រាក់ បន្ទះប្រាក់ រួចការឆ្លាក់ដោយដៃរាប់ម៉ោង។ រូបថតពីរោងជាងប្រាក់របស់យើង ឆ្នាំ 1995 ដល់ 2000។"
+  },
+  "forms": [
+    {
+      "file": "form-grain",
+      "label": {
+        "en": "Silver grain",
+        "km": "គ្រាប់ប្រាក់"
+      },
+      "note": {
+        "en": "99.99% pure silver",
+        "km": "ប្រាក់សុទ្ធ 99.99%"
+      },
+      "alt": "Bags of 99.99% silver grain, 10 kg each"
+    },
+    {
+      "file": "form-bar",
+      "label": {
+        "en": "Silver bar",
+        "km": "ដុំប្រាក់"
+      },
+      "note": {
+        "en": "Melted and cast in a mould",
+        "km": "រំលាយ និងចាក់ក្នុងពុម្ព"
+      },
+      "alt": "Silver bars, each marked with its weight"
+    },
+    {
+      "file": "form-sheet",
+      "label": {
+        "en": "Silver sheet",
+        "km": "បន្ទះប្រាក់"
+      },
+      "note": {
+        "en": "Pressed thin and even",
+        "km": "សង្កត់ឱ្យស្តើង និងស្មើ"
+      },
+      "alt": "A stack of pressed silver sheet on a scale"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "grain",
+      "title": {
+        "en": "1. Silver grain",
+        "km": "1. គ្រាប់ប្រាក់"
+      },
+      "text": {
+        "en": "We start with pure silver grain, 99.99% fine. The grains are weighed carefully, because the weight decides the size of the finished piece.",
+        "km": "យើងចាប់ផ្តើមពីគ្រាប់ប្រាក់សុទ្ធ 99.99%។ គ្រាប់ប្រាក់ត្រូវបានថ្លឹងយ៉ាងប្រុងប្រយ័ត្ន ព្រោះទម្ងន់កំណត់ទំហំនៃស្នាដៃ។"
+      },
+      "form": "form-grain",
+      "steps": [
+        1
+      ]
+    },
+    {
+      "id": "bar",
+      "title": {
+        "en": "2. Melting into a bar",
+        "km": "2. រំលាយជាដុំប្រាក់"
+      },
+      "text": {
+        "en": "The grains are melted in a crucible over a charcoal fire, then poured into an iron mould. When it cools, the silver comes out as a solid bar.",
+        "km": "គ្រាប់ប្រាក់ត្រូវបានរំលាយក្នុងឆ្នាំងរំលាយ លើភ្លើងធ្យូង រួចចាក់ចូលពុម្ពដែក។ ពេលត្រជាក់ ប្រាក់ក្លាយជាដុំរឹង។"
+      },
+      "form": "form-bar",
+      "steps": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "sheet",
+      "title": {
+        "en": "3. Pressing into a sheet",
+        "km": "3. សង្កត់ជាបន្ទះ"
+      },
+      "text": {
+        "en": "The bar is passed through a rolling mill again and again until it becomes a thin, even sheet.",
+        "km": "ដុំប្រាក់ត្រូវបានបញ្ចូលក្នុងម៉ាស៊ីនកិន ម្តងហើយម្តងទៀត រហូតក្លាយជាបន្ទះស្តើង និងស្មើ។"
+      },
+      "form": "form-sheet",
+      "steps": [
+        5
+      ]
+    },
+    {
+      "id": "shape",
+      "title": {
+        "en": "4. Cutting and shaping",
+        "km": "4. កាត់ និងធ្វើរាង"
+      },
+      "text": {
+        "en": "The sheet is cut into the parts of each piece, then hammered into shape over wooden blocks and stakes.",
+        "km": "បន្ទះប្រាក់ត្រូវបានកាត់ជាផ្នែកៗ រួចវាយដំឱ្យចេញជារាង លើដុំឈើ និងដែកទ្រ។"
+      },
+      "steps": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "carve",
+      "title": {
+        "en": "5. Joining and carving by hand",
+        "km": "5. ផ្គុំ និងឆ្លាក់ដោយដៃ"
+      },
+      "text": {
+        "en": "The parts are joined together, and then the long work begins. With a small hammer and chisels, the silversmith carves the pattern into the surface one line at a time. A large jar or tray can take days of work.",
+        "km": "ផ្នែកនីមួយៗត្រូវបានផ្គុំចូលគ្នា ហើយការងារដ៏យូរក៏ចាប់ផ្តើម។ ដោយប្រើញញួរតូច និងដែកឆ្លាក់ ជាងប្រាក់ឆ្លាក់លំនាំលើផ្ទៃ ម្តងមួយបន្ទាត់ៗ។ ក្អម ឬថាសធំមួយ អាចចំណាយពេលធ្វើការច្រើនថ្ងៃ។"
+      },
+      "steps": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "finished",
+      "title": {
+        "en": "6. The finished pieces",
+        "km": "6. ស្នាដៃបញ្ចប់"
+      },
+      "text": {
+        "en": "Finished pieces in our shop, from a full-size silver elephant to an elephant head for the wall.",
+        "km": "ស្នាដៃដែលបានបញ្ចប់ នៅក្នុងហាងរបស់យើង ចាប់ពីដំរីប្រាក់ទំហំធំ រហូតដល់ក្បាលដំរីសម្រាប់ព្យួរជញ្ជាំង។"
+      },
+      "steps": [
+        19,
+        20
+      ]
+    }
+  ],
+  "steps": {
+    "1": {
+      "en": "Weighing the silver grain before melting",
+      "km": "ថ្លឹងគ្រាប់ប្រាក់ មុនពេលរំលាយ"
+    },
+    "2": {
+      "en": "Grain in the crucible over a charcoal fire",
+      "km": "គ្រាប់ប្រាក់ក្នុងឆ្នាំងរំលាយ លើភ្លើងធ្យូង"
+    },
+    "3": {
+      "en": "Pouring the molten silver",
+      "km": "ចាក់ប្រាក់រលាយ"
+    },
+    "4": {
+      "en": "The bar comes out of the mould",
+      "km": "ដុំប្រាក់ចេញពីពុម្ព"
+    },
+    "5": {
+      "en": "Pressing the bar into a sheet with a rolling mill",
+      "km": "សង្កត់ដុំប្រាក់ជាបន្ទះ ដោយម៉ាស៊ីនកិន"
+    },
+    "6": {
+      "en": "Cutting the sheet into shape",
+      "km": "កាត់បន្ទះប្រាក់តាមរាង"
+    },
+    "7": {
+      "en": "Hammering a part into form",
+      "km": "វាយដំផ្នែកមួយឱ្យចេញជារាង"
+    },
+    "8": {
+      "en": "Shaping the form by hand",
+      "km": "តម្រូវរាងដោយដៃ"
+    },
+    "9": {
+      "en": "A master silversmith",
+      "km": "ជាងប្រាក់ជំនាញ"
+    },
+    "10": {
+      "en": "Laying out the pattern",
+      "km": "គូរលំនាំ"
+    },
+    "11": {
+      "en": "Carving a tray, line by line",
+      "km": "ឆ្លាក់ថាស ម្តងមួយបន្ទាត់ៗ"
+    },
+    "12": {
+      "en": "Carving a large jar",
+      "km": "ឆ្លាក់ក្អមធំ"
+    },
+    "13": {
+      "en": "Carving the fine details",
+      "km": "ឆ្លាក់លម្អិតតូចៗ"
+    },
+    "14": {
+      "en": "Joining the small parts together",
+      "km": "ផ្គុំផ្នែកតូចៗចូលគ្នា"
+    },
+    "15": {
+      "en": "Carving small figures",
+      "km": "ឆ្លាក់រូបតូចៗ"
+    },
+    "16": {
+      "en": "Finishing the pattern on a vase",
+      "km": "បញ្ចប់លំនាំលើថូ"
+    },
+    "17": {
+      "en": "A lifetime of skill in every line",
+      "km": "ជំនាញពេញមួយជីវិត ក្នុងគ្រប់បន្ទាត់"
+    },
+    "18": {
+      "en": "In the workshop",
+      "km": "នៅក្នុងរោងជាង"
+    },
+    "19": {
+      "en": "A finished silver elephant in our shop",
+      "km": "ដំរីប្រាក់ដែលបានបញ្ចប់ នៅក្នុងហាងរបស់យើង"
+    },
+    "20": {
+      "en": "A finished elephant head",
+      "km": "ក្បាលដំរី ដែលបានបញ្ចប់"
+    }
+  },
+  "overviewTitle": {
+    "en": "The whole process on one page",
+    "km": "ដំណើរការទាំងមូល ក្នុងទំព័រតែមួយ"
+  },
+  "overviewText": {
+    "en": "All 20 photos in order, from top left to bottom right.",
+    "km": "រូបថតទាំង 20 តាមលំដាប់ ពីលើឆ្វេង ទៅក្រោមស្តាំ។"
+  },
+  "ui": {
+    "readMore": {
+      "en": "Read the full story",
+      "km": "អានរឿងពេញ"
+    },
+    "back": {
+      "en": "Back to home",
+      "km": "ត្រឡប់ទៅទំព័រដើម"
+    },
+    "step": {
+      "en": "Step",
+      "km": "ជំហាន"
+    },
+    "prev": {
+      "en": "Previous photos",
+      "km": "រូបមុន"
+    },
+    "next": {
+      "en": "Next photos",
+      "km": "រូបបន្ទាប់"
+    },
+    "ctaTitle": {
+      "en": "See the pieces in person",
+      "km": "មកមើលស្នាដៃដោយផ្ទាល់"
+    },
+    "ctaText": {
+      "en": "Visit our shop at No. 401 Preah Sisowath Quay, Phnom Penh. Please call first on weekends.",
+      "km": "សូមអញ្ជើញមកហាងរបស់យើង ផ្ទះលេខ 401 មហាវិថីព្រះស៊ីសុវត្ថិ ភ្នំពេញ។ សូមទូរស័ព្ទមកជាមុន នៅថ្ងៃចុងសប្តាហ៍។"
+    },
+    "ctaCollection": {
+      "en": "See the collection",
+      "km": "មើលស្នាដៃ"
+    },
+    "ctaShop": {
+      "en": "Find the shop",
+      "km": "ស្វែងរកហាង"
+    },
+    "photosNote": {
+      "en": "Photos from 1995 to 2000",
+      "km": "រូបថតពីឆ្នាំ 1995 ដល់ 2000"
+    }
+  }
+}
