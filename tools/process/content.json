@@ -224,8 +224,8 @@
       "km": "បញ្ចប់លំនាំលើថូ"
     },
     "17": {
-      "en": "A lifetime of skill in every line",
-      "km": "ជំនាញពេញមួយជីវិត ក្នុងគ្រប់បន្ទាត់"
+      "en": "Carving a piece fixed on a wooden block",
+      "km": "ឆ្លាក់ស្នាដៃ ដែលភ្ជាប់លើដុំឈើ"
     },
     "18": {
       "en": "In the workshop",
@@ -284,10 +284,6 @@
     "ctaShop": {
       "en": "Find the shop",
       "km": "ស្វែងរកហាង"
-    },
-    "photosNote": {
-      "en": "Photos from 1995 to 2000",
-      "km": "រូបថតពីឆ្នាំ 1995 ដល់ 2000"
     }
   }
 }

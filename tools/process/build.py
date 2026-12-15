@@ -110,7 +110,6 @@ def home_section():
       </div>
       {forms_row("")}
       <div class="ps-head">
-        <p class="ps-note">{bi(ui["photosNote"])}</p>
         <div class="ps-nav">
           <button type="button" class="ps-btn" id="ps-prev" aria-label="{esc(ui["prev"]["en"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button type="button" class="ps-btn" id="ps-next" aria-label="{esc(ui["next"]["en"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
