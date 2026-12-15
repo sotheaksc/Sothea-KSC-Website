@@ -1129,7 +1129,7 @@
             <div class="rv-stars" id="rv-score-stars" role="img" aria-label="4.8 / 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg></div>
             <span class="rv-count" id="rv-count">4 Google reviews</span>
           </div>
-          <a class="btn" id="rv-write" href="https://maps.app.goo.gl/CMjiVUwsvXc8szz1A" target="_blank" rel="noopener" data-t="rvWrite">Write a review</a>
+          <a class="btn" id="rv-write" href="https://search.google.com/local/writereview?placeid=ChIJ9dDIRTRRCTERVt5mjfRG_6c" target="_blank" rel="noopener" data-t="rvWrite">Write a review</a>
         </div>
       </div>
       <div class="rv-stage" id="rv-stage" aria-roledescription="carousel">
@@ -1141,7 +1141,7 @@
           <div class="rv-dots" id="rv-dots"><button type="button" class="rv-dot" aria-label="Review 1" aria-current="true"></button><button type="button" class="rv-dot" aria-label="Review 2" aria-current="false"></button><button type="button" class="rv-dot" aria-label="Review 3" aria-current="false"></button></div>
           <button class="rv-btn" id="rv-next" type="button" aria-label="Next review">›</button>
         </div>
-        <a class="text-link" id="rv-all" href="https://maps.app.goo.gl/CMjiVUwsvXc8szz1A" target="_blank" rel="noopener" data-t="rvAll">See all reviews on Google</a>
+        <a class="text-link" id="rv-all" href="https://search.google.com/local/reviews?placeid=ChIJ9dDIRTRRCTERVt5mjfRG_6c" target="_blank" rel="noopener" data-t="rvAll">See all reviews on Google</a>
       </div>
     </div>
   </section>
@@ -1570,6 +1570,20 @@
 
   const grid = document.getElementById("grid");
   const filters = document.getElementById("filters");
+
+  /* Google reviews. The Place ID points both buttons straight at the shop's reviews:
+     "Write a review" opens the star rating box, "See all reviews" opens the review list.
+     Look up a Place ID with Google's Place ID Finder:
+     https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder
+     A Place ID set in Sanity replaces this one. */
+  const GOOGLE_PLACE_ID = "ChIJ9dDIRTRRCTERVt5mjfRG_6c";
+  function setReviewLinks(placeId) {
+    if (!placeId) return;
+    const id = encodeURIComponent(placeId.trim());
+    document.getElementById("rv-write").href = "https://search.google.com/local/writereview?placeid=" + id;
+    document.getElementById("rv-all").href = "https://search.google.com/local/reviews?placeid=" + id;
+  }
+  setReviewLinks(GOOGLE_PLACE_ID);
 
   /* Social links. Leave a url empty ("") to hide that button.
      These are defaults; links set in Sanity replace them. */
@@ -2222,9 +2236,11 @@
     }
 
     if (Array.isArray(data.reviews) && data.reviews.length) REVIEWS = data.reviews;
-    if (s.googleReviewsUrl) {
+    // A Place ID in Sanity wins. An old plain reviews link only replaces "See all reviews".
+    if (s.googlePlaceId) {
+      setReviewLinks(s.googlePlaceId);
+    } else if (s.googleReviewsUrl) {
       document.getElementById("rv-all").href = s.googleReviewsUrl;
-      document.getElementById("rv-write").href = s.googleReviewsUrl;
     }
     if (typeof s.googleRating === "number") RV_SUMMARY.rating = s.googleRating;
     if (typeof s.googleReviewCount === "number") RV_SUMMARY.count = s.googleReviewCount;
