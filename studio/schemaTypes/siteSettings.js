@@ -125,8 +125,8 @@ export const siteSettings = defineType({
     // Reviews
     str('rvEyebrow', 'Small line above the title', 'reviews'),
     str('rvTitle', 'Section title', 'reviews'),
-    defineField({name: 'googleRating', title: 'Google rating', type: 'number', group: 'reviews', description: 'For example 4.8', validation: (rule) => rule.min(0).max(5)}),
-    defineField({name: 'googleReviewCount', title: 'Number of Google reviews', type: 'number', group: 'reviews'}),
+    defineField({name: 'googleRating', title: 'Google rating (backup)', type: 'number', group: 'reviews', description: 'The site reads the live rating from Google by itself. This is only shown if Google cannot be reached. For example 4.8', validation: (rule) => rule.min(0).max(5)}),
+    defineField({name: 'googleReviewCount', title: 'Number of Google reviews (backup)', type: 'number', group: 'reviews', description: 'The site reads the live count from Google by itself. This is only shown if Google cannot be reached.'}),
     defineField({
       name: 'googlePlaceId',
       title: 'Google Place ID',
