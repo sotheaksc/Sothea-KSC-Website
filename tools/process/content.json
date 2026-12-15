@@ -1,8 +1,8 @@
 {
   "_note": "Content for the 'Our process' blog page and homepage section. Edit text here, then run: python tools/process/build.py",
   "title": {
-    "en": "From silver grain to finished piece",
-    "km": "ពីគ្រាប់ប្រាក់ ដល់ស្នាដៃ"
+    "en": "Silver Hand Craft Process",
+    "km": "ដំណើរការសិប្បកម្មប្រាក់ដោយដៃ"
   },
   "eyebrow": {
     "en": "Our process",
@@ -284,6 +284,14 @@
     "ctaShop": {
       "en": "Find the shop",
       "km": "ស្វែងរកហាង"
+    },
+    "backToBlog": {
+      "en": "Blog",
+      "km": "ប្លុក"
     }
+  },
+  "homeTitle": {
+    "en": "From silver grain to finished piece",
+    "km": "ពីគ្រាប់ប្រាក់ ដល់ស្នាដៃ"
   }
 }

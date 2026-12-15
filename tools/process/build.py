@@ -105,7 +105,7 @@ def home_section():
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{bi(CONTENT["eyebrow"])}</p>
-        <h2 id="process-title">{bi(CONTENT["title"])}</h2>
+        <h2 id="process-title">{bi(CONTENT["homeTitle"])}</h2>
         <p>{bi(CONTENT["homeText"])}</p>
       </div>
       {forms_row("")}
@@ -204,7 +204,8 @@ def blog_page():
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": c["eyebrow"]["en"], "item": f"{SITE_URL}/process/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE_URL}/blog/"},
+            {"@type": "ListItem", "position": 3, "name": c["title"]["en"], "item": f"{SITE_URL}/process/"},
         ],
     }
     title = f'{c["title"]["en"]} | Sothea Khmer Silver Handicrafts'
@@ -254,7 +255,7 @@ def blog_page():
       </span>
     </a>
     <div class="header-right">
-      <a class="back" href="../">{bi(ui["back"])}</a>
+      <a class="back" href="../blog/">{bi(ui["backToBlog"])}</a>
       <div class="toggles">
         <button class="theme" id="theme-toggle" type="button" aria-label="Switch theme"></button>
         <button class="lang" id="lang-toggle" type="button" aria-label="ប្តូរទៅភាសាខ្មែរ"><span class="km-label">ខ្មែរ</span></button>
