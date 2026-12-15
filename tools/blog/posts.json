@@ -1,0 +1,27 @@
+{
+  "_note": "Posts shown on sotheasilver.com/blog/. Newest first. Edit, then run: python tools/blog/build.py",
+  "page": {
+    "title": { "en": "Blog", "km": "ប្លុក" },
+    "intro": {
+      "en": "Stories from our shop and the Khmer silversmiths behind every piece.",
+      "km": "រឿងរ៉ាវពីហាងរបស់យើង និងជាងប្រាក់ខ្មែរ ដែលនៅពីក្រោយគ្រប់ស្នាដៃ។"
+    },
+    "metaDescription": "Stories from Sothea Khmer Silver Handicrafts in Phnom Penh: how Khmer silver is made by hand, and the silversmiths behind every piece."
+  },
+  "ui": {
+    "back": { "en": "Back to home", "km": "ត្រឡប់ទៅទំព័រដើម" },
+    "read": { "en": "Read the story", "km": "អានរឿង" }
+  },
+  "posts": [
+    {
+      "url": "process/",
+      "image": "images/process/step-11-sm.jpg",
+      "imageAlt": "A silversmith carving a silver tray, line by line",
+      "title": { "en": "Silver Hand Craft Process", "km": "ដំណើរការសិប្បកម្មប្រាក់ដោយដៃ" },
+      "excerpt": {
+        "en": "From 99.99% silver grain to a finished piece: melting, pressing, cutting, joining and carving by hand, line by line, in 20 photos.",
+        "km": "ពីគ្រាប់ប្រាក់សុទ្ធ 99.99% ដល់ស្នាដៃ៖ រំលាយ សង្កត់ កាត់ ផ្គុំ និងឆ្លាក់ដោយដៃ ម្តងមួយបន្ទាត់ៗ ក្នុងរូបថត 20។"
+      }
+    }
+  ]
+}
