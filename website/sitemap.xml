@@ -103,4 +103,9 @@
       <image:title>A finished elephant head</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://sotheasilver.com/blog/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
