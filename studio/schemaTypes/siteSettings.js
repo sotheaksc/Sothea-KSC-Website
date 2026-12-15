@@ -127,7 +127,14 @@ export const siteSettings = defineType({
     str('rvTitle', 'Section title', 'reviews'),
     defineField({name: 'googleRating', title: 'Google rating', type: 'number', group: 'reviews', description: 'For example 4.8', validation: (rule) => rule.min(0).max(5)}),
     defineField({name: 'googleReviewCount', title: 'Number of Google reviews', type: 'number', group: 'reviews'}),
-    defineField({name: 'googleReviewsUrl', title: 'Google reviews link', type: 'url', group: 'reviews', description: 'Used by the "Write a review" and "See all reviews" buttons.'}),
+    defineField({
+      name: 'googlePlaceId',
+      title: 'Google Place ID',
+      type: 'string',
+      group: 'reviews',
+      description: 'Starts with ChIJ. Makes "Write a review" open the star box and "See all reviews" open the review list. Find it with Google\'s Place ID Finder.',
+    }),
+    defineField({name: 'googleReviewsUrl', title: 'Google reviews link', type: 'url', group: 'reviews', description: 'Only used for "See all reviews" when no Place ID is set.'}),
 
     // Location
     str('inviteEyebrow', 'Invitation (40+ band): small line at the top', 'location'),
