@@ -332,35 +332,6 @@ html[lang="km"] .pb-text h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.pb-form {
-  margin: 8px 0 0;
-  max-width: 260px;
-}
-
-.pb-form a {
-  display: block;
-  border: 1px solid var(--line);
-}
-
-.pb-form img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-.pb-form figcaption {
-  display: flex;
-  flex-direction: column;
-  padding-top: 8px;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.pb-form strong {
-  font-weight: 600;
-  color: var(--ink);
-}
-
 /* ---------- Overview and closing ---------- */
 .pb-overview {
   padding-block: 48px;
