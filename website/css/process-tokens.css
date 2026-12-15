@@ -33,30 +33,6 @@
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --wall: #121316;
-    --paper: #1a1b1f;
-    --ink: #ecebe7;
-    --ink-soft: #b0b1b4;
-    --ink-faint: #7f8186;
-    --line: #2d2f34;
-    --accent: #a3adff;
-    --accent-soft: #23274a;
-    --gold: #d6b366;
-    --gold-soft: #2a2417;
-    --gold-line: #4a3f22;
-    --band: #1a2060;
-    --header-bg: rgba(26, 27, 31, 0.94);
-    --lb-bg: #0e0f11;
-    --map-bg: #1f2125;
-    --map-block: #272a2f;
-    --map-park: #22302a;
-    --map-road: #353840;
-    --pin: #e0574c;
-    color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] {
   --wall: #121316;
   --paper: #1a1b1f;
