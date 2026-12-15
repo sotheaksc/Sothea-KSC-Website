@@ -904,14 +904,14 @@
     z-index: 2;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 14px 8px 10px;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 50%;
     background: var(--paper);
     color: var(--ink);
-    font: inherit;
-    font-size: 14px;
     cursor: pointer;
   }
   .lb-close:hover { border-color: var(--ink-faint); }
@@ -1309,9 +1309,8 @@
 
 <div class="lb" id="lb" hidden="" role="dialog" aria-modal="true" aria-labelledby="lb-title">
   <div class="lb-panel">
-    <button class="lb-close" id="lb-close" type="button">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Close" data-t-label="close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      <span data-t="close">Close</span>
     </button>
     <div class="lb-stage">
       <button class="lb-arrow" id="lb-prev" type="button" aria-label="Previous">‹</button>
