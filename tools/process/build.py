@@ -97,7 +97,7 @@ def home_section():
         cards.append(
             '<li class="ps-card">'
             f'<a href="process/#{it["anchor"]}">'
-            f'<span class="ps-photo"><img src="{it["small"]}" alt="{esc(it["alt"])}" loading="lazy" width="720" height="480">'
+            f'<span class="ps-photo"><img src="{it["small"]}" alt="{esc(it["alt"])}" loading="lazy" width="900" height="600">'
             f'<span class="ps-num">{it["num"]}</span></span>'
             f'<span class="ps-cap">{bi(it["caption"])}</span>'
             '</a></li>'
@@ -148,12 +148,17 @@ def update_homepage():
 # ---------------------------------------------------------------- blog page
 
 def figure(it):
-    sizes = "(max-width: 760px) 100vw, 560px"
-    width, height = (1000, 1500) if it["portrait"] else (1600, 1067)
+    """A numbered photo. Tall (portrait) photos are shown whole instead of being cropped."""
+    if it["portrait"]:
+        cls, small_w, width, height = "pb-fig is-portrait", 900, 1400, 2100
+        sizes = "(max-width: 860px) 90vw, 520px"
+    else:
+        cls, small_w, width, height = "pb-fig", 900, 2000, 1333
+        sizes = "(max-width: 860px) 100vw, 760px"
     return (
-        f'<figure class="pb-fig" id="{it["anchor"]}">'
+        f'<figure class="{cls}" id="{it["anchor"]}">'
         f'<a href="../{it["full"]}">'
-        f'<img src="../{it["full"]}" srcset="../{it["small"]} {600 if it["portrait"] else 720}w, ../{it["full"]} {width}w" '
+        f'<img src="../{it["full"]}" srcset="../{it["small"]} {small_w}w, ../{it["full"]} {width}w" '
         f'sizes="{sizes}" alt="{esc(it["alt"])}" loading="lazy" width="{width}" height="{height}"></a>'
         f'<figcaption><span class="pb-num">{it["num"]}</span>{bi(it["caption"])}</figcaption>'
         "</figure>"
