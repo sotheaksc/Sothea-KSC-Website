@@ -1,7 +1,7 @@
 {
   "_note": "Posts shown on sotheasilver.com/blog/. Newest first. Edit, then run: python tools/blog/build.py",
   "page": {
-    "title": { "en": "Blog", "km": "ប្លុក" },
+    "title": { "en": "Blog", "km": "អត្ថបទ" },
     "intro": {
       "en": "Stories from our shop and the Khmer silversmiths behind every piece.",
       "km": "រឿងរ៉ាវពីហាងរបស់យើង និងជាងប្រាក់ខ្មែរ ដែលនៅពីក្រោយគ្រប់ស្នាដៃ។"
