@@ -23,6 +23,10 @@
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
     <image:image>
+      <image:loc>https://sotheasilver.com/images/process/form-grain.jpg</image:loc>
+      <image:title>Silver grain, 99.99% pure</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://sotheasilver.com/images/process/step-01.jpg</image:loc>
       <image:title>Weighing the silver grain before melting</image:title>
     </image:image>
@@ -39,8 +43,16 @@
       <image:title>The bar comes out of the mould</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://sotheasilver.com/images/process/form-bar.jpg</image:loc>
+      <image:title>Silver bars, cast in the mould</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://sotheasilver.com/images/process/step-05.jpg</image:loc>
       <image:title>Pressing the bar into a sheet with a rolling mill</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sotheasilver.com/images/process/form-sheet.jpg</image:loc>
+      <image:title>Silver sheet, rolled thin and even</image:title>
     </image:image>
     <image:image>
       <image:loc>https://sotheasilver.com/images/process/step-06.jpg</image:loc>
