@@ -39,40 +39,43 @@ def bi(pair, tag="span"):
     )
 
 
-def step_caption(n):
-    return CONTENT["steps"][str(n)]
-
-
 def form_by_file(file):
     return next(f for f in CONTENT["forms"] if f["file"] == file)
 
 
-def all_steps():
-    steps = [n for chapter in CONTENT["chapters"] for n in chapter["steps"]]
-    assert steps == list(range(1, 21)), "Chapters must list steps 1 to 20 in order: " + str(steps)
-    return steps
+def sequence():
+    """
+    Every photo in display order, numbered 1, 2, 3...
+    A chapter item is either a workshop photo number (1-20) or a silver form ("form-grain").
+    Returns dicts: num, chapter, anchor, caption, alt, full, small, portrait.
+    """
+    items = []
+    photos = []
+    for chapter in CONTENT["chapters"]:
+        for item in chapter["items"]:
+            num = len(items) + 1
+            if isinstance(item, int):
+                photos.append(item)
+                cap = CONTENT["steps"][str(item)]
+                items.append({
+                    "num": num, "chapter": chapter["id"], "anchor": f"step-{item}",
+                    "caption": cap, "alt": cap["en"],
+                    "full": f"{IMG}/step-{item:02d}.jpg", "small": f"{IMG}/step-{item:02d}-sm.jpg",
+                    "portrait": False,
+                })
+            else:
+                form = form_by_file(item)
+                items.append({
+                    "num": num, "chapter": chapter["id"], "anchor": item,
+                    "caption": form["caption"], "alt": form["alt"],
+                    "full": f"{IMG}/{item}.jpg", "small": f"{IMG}/{item}-sm.jpg",
+                    "portrait": True,
+                })
+    assert photos == list(range(1, 21)), "Workshop photos must appear as 1 to 20 in order: " + str(photos)
+    return items
 
 
 # ---------------------------------------------------------------- shared pieces
-
-def forms_row(prefix):
-    """Grain -> bar -> sheet, with arrows between. prefix is the path to images/."""
-    cards = []
-    for i, form in enumerate(CONTENT["forms"]):
-        if i:
-            cards.append('<li class="pf-arrow" aria-hidden="true">'
-                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
-                         'stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>')
-        cards.append(
-            '<li class="pf-card">'
-            f'<a class="pf-photo" href="{prefix}{IMG}/{form["file"]}.jpg">'
-            f'<img src="{prefix}{IMG}/{form["file"]}-sm.jpg" alt="{esc(form["alt"])}" loading="lazy" width="600" height="900"></a>'
-            f'<p class="pf-label">{bi(form["label"])}</p>'
-            f'<p class="pf-note">{bi(form["note"])}</p>'
-            '</li>'
-        )
-    return '<ol class="pf-row">' + "".join(cards) + "</ol>"
-
 
 def tokens_css():
     """Copy the homepage's colour tokens so the blog page always matches it."""
@@ -90,14 +93,13 @@ def tokens_css():
 def home_section():
     ui = CONTENT["ui"]
     cards = []
-    for n in all_steps():
-        cap = step_caption(n)
+    for it in sequence():
         cards.append(
             '<li class="ps-card">'
-            f'<a href="process/#step-{n}">'
-            f'<span class="ps-photo"><img src="{IMG}/step-{n:02d}-sm.jpg" alt="{esc(cap["en"])}" loading="lazy" width="720" height="480">'
-            f'<span class="ps-num">{n}</span></span>'
-            f'<span class="ps-cap">{bi(cap)}</span>'
+            f'<a href="process/#{it["anchor"]}">'
+            f'<span class="ps-photo"><img src="{it["small"]}" alt="{esc(it["alt"])}" loading="lazy" width="720" height="480">'
+            f'<span class="ps-num">{it["num"]}</span></span>'
+            f'<span class="ps-cap">{bi(it["caption"])}</span>'
             '</a></li>'
         )
     return f"""{HOME_START}
@@ -108,7 +110,6 @@ def home_section():
         <h2 id="process-title">{bi(CONTENT["homeTitle"])}</h2>
         <p>{bi(CONTENT["homeText"])}</p>
       </div>
-      {forms_row("")}
       <div class="ps-head">
         <div class="ps-nav">
           <button type="button" class="ps-btn" id="ps-prev" aria-label="{esc(ui["prev"]["en"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -146,25 +147,15 @@ def update_homepage():
 
 # ---------------------------------------------------------------- blog page
 
-def figure(n):
-    cap = step_caption(n)
+def figure(it):
+    sizes = "(max-width: 760px) 100vw, 560px"
+    width, height = (1000, 1500) if it["portrait"] else (1600, 1067)
     return (
-        f'<figure class="pb-fig" id="step-{n}">'
-        f'<a href="../{IMG}/step-{n:02d}.jpg">'
-        f'<img src="../{IMG}/step-{n:02d}.jpg" srcset="../{IMG}/step-{n:02d}-sm.jpg 720w, ../{IMG}/step-{n:02d}.jpg 1600w" '
-        f'sizes="(max-width: 760px) 100vw, 560px" alt="{esc(cap["en"])}" loading="lazy" width="1600" height="1067"></a>'
-        f'<figcaption><span class="pb-num">{n}</span>{bi(cap)}</figcaption>'
-        "</figure>"
-    )
-
-
-def form_figure(file):
-    form = form_by_file(file)
-    return (
-        f'<figure class="pb-form">'
-        f'<a href="../{IMG}/{file}.jpg"><img src="../{IMG}/{file}-sm.jpg" srcset="../{IMG}/{file}-sm.jpg 600w, ../{IMG}/{file}.jpg 1000w" '
-        f'sizes="(max-width: 760px) 60vw, 280px" alt="{esc(form["alt"])}" loading="lazy" width="1000" height="1500"></a>'
-        f'<figcaption><strong>{bi(form["label"])}</strong>{bi(form["note"])}</figcaption>'
+        f'<figure class="pb-fig" id="{it["anchor"]}">'
+        f'<a href="../{it["full"]}">'
+        f'<img src="../{it["full"]}" srcset="../{it["small"]} {600 if it["portrait"] else 720}w, ../{it["full"]} {width}w" '
+        f'sizes="{sizes}" alt="{esc(it["alt"])}" loading="lazy" width="{width}" height="{height}"></a>'
+        f'<figcaption><span class="pb-num">{it["num"]}</span>{bi(it["caption"])}</figcaption>'
         "</figure>"
     )
 
@@ -172,19 +163,18 @@ def form_figure(file):
 def blog_page():
     c = CONTENT
     ui = c["ui"]
-    all_steps()
+    items = sequence()
     chapters = []
     for ch in c["chapters"]:
-        body = "".join(figure(n) for n in ch["steps"])
-        extra = form_figure(ch["form"]) if ch.get("form") else ""
+        body = "".join(figure(it) for it in items if it["chapter"] == ch["id"])
         chapters.append(
             f'<section class="pb-chapter" id="{ch["id"]}" aria-labelledby="ch-{ch["id"]}">'
-            f'<div class="pb-text"><h2 id="ch-{ch["id"]}">{bi(ch["title"])}</h2><p>{bi(ch["text"])}</p>{extra}</div>'
+            f'<div class="pb-text"><h2 id="ch-{ch["id"]}">{bi(ch["title"])}</h2><p>{bi(ch["text"])}</p></div>'
             f'<div class="pb-figs">{body}</div>'
             "</section>"
         )
 
-    images = [f"{SITE_URL}/{IMG}/step-{n:02d}.jpg" for n in range(1, 21)]
+    images = [f"{SITE_URL}/{it['full']}" for it in items]
     article = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -312,9 +302,9 @@ def update_sitemap():
     xml = path.read_text(encoding="utf-8")
     xml = re.sub(r"\s*<url>\s*<loc>https://sotheasilver.com/process/</loc>.*?</url>", "", xml, flags=re.S)
     imgs = "".join(
-        f"\n    <image:image>\n      <image:loc>{SITE_URL}/{IMG}/step-{n:02d}.jpg</image:loc>\n"
-        f"      <image:title>{esc(step_caption(n)['en'])}</image:title>\n    </image:image>"
-        for n in range(1, 21)
+        f"\n    <image:image>\n      <image:loc>{SITE_URL}/{it['full']}</image:loc>\n"
+        f"      <image:title>{esc(it['caption']['en'])}</image:title>\n    </image:image>"
+        for it in sequence()
     )
     entry = (f"\n  <url>\n    <loc>{SITE_URL}/process/</loc>\n    <changefreq>yearly</changefreq>\n"
              f"    <priority>0.8</priority>{imgs}\n  </url>")
