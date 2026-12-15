@@ -1127,7 +1127,7 @@
           <span class="rv-score" id="rv-score">4.8</span>
           <div class="rv-summary-text">
             <div class="rv-stars" id="rv-score-stars" role="img" aria-label="4.8 / 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"></path></svg></div>
-            <span class="rv-count" id="rv-count">4 Google reviews</span>
+            <span class="rv-count" id="rv-count">5 Google reviews</span>
           </div>
           <a class="btn" id="rv-write" href="https://search.google.com/local/writereview?placeid=ChIJ9dDIRTRRCTERVt5mjfRG_6c" target="_blank" rel="noopener" data-t="rvWrite">Write a review</a>
         </div>
@@ -1630,7 +1630,27 @@
   let rvTimer = null;
   const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8L12 2.8z"/></svg>';
 
-  let RV_SUMMARY = { rating: 4.8, count: 4 };
+  // Fallback numbers. The live Google numbers (from /api/google-rating) replace these,
+  // and Sanity's numbers are used only when the live ones are not available.
+  let RV_SUMMARY = { rating: 4.8, count: 5 };
+  let rvLiveFromGoogle = false;
+
+  async function loadGoogleRating() {
+    try {
+      const res = await fetch("/api/google-rating", { headers: { Accept: "application/json" } });
+      if (!res.ok) return;
+      const data = await res.json();
+      const hasRating = typeof data.rating === "number" && data.rating > 0;
+      const hasCount = Number.isInteger(data.count) && data.count >= 0;
+      if (!hasRating && !hasCount) return;
+      if (hasRating) RV_SUMMARY.rating = data.rating;
+      if (hasCount) RV_SUMMARY.count = data.count;
+      rvLiveFromGoogle = true;
+      renderReviewSummary();
+    } catch (error) {
+      // Offline, opened as a local file, or not set up yet: keep the fallback numbers.
+    }
+  }
 
   function renderReviewSummary() {
     const r = RV_SUMMARY.rating;
@@ -2242,8 +2262,11 @@
     } else if (s.googleReviewsUrl) {
       document.getElementById("rv-all").href = s.googleReviewsUrl;
     }
-    if (typeof s.googleRating === "number") RV_SUMMARY.rating = s.googleRating;
-    if (typeof s.googleReviewCount === "number") RV_SUMMARY.count = s.googleReviewCount;
+    // Sanity's numbers are only a backup for when the live Google numbers are unavailable.
+    if (!rvLiveFromGoogle) {
+      if (typeof s.googleRating === "number") RV_SUMMARY.rating = s.googleRating;
+      if (typeof s.googleReviewCount === "number") RV_SUMMARY.count = s.googleReviewCount;
+    }
 
     if (Array.isArray(data.products) && data.products.length) {
       ITEMS = data.products
@@ -2283,6 +2306,7 @@
   })();
 
   loadSanity();
+  loadGoogleRating();
 </script>
 
 
