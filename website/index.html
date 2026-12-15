@@ -872,20 +872,51 @@
   .footer-names { display: flex; flex-direction: column; gap: 2px; }
   .site-footer .social { padding: 7px 14px 7px 10px; font-size: 13px; }
 
-  /* Lightbox */
+  /* Product viewer: a panel over the dimmed page, so visitors can still see where they were. */
   .lb {
     position: fixed;
     inset: 0;
     z-index: 20;
-    background: var(--lb-bg);
     display: grid;
-    grid-template-rows: auto 1fr auto;
-    padding: calc(env(safe-area-inset-top, 0px) + 12px) var(--gutter-r) calc(env(safe-area-inset-bottom, 0px) + 16px) var(--gutter-l);
+    place-items: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 24px) var(--gutter-r) calc(env(safe-area-inset-bottom, 0px) + 24px) var(--gutter-l);
+    background: rgba(10, 10, 12, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    cursor: zoom-out;
   }
-  .lb-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .lb-title { font-family: var(--font-display); font-size: 22px; }
-  html[lang="km"] .lb-title { font-family: var(--font-khmer); font-weight: 600; font-size: 19px; }
-  .lb-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; gap: 12px; padding-block: 12px; overflow: hidden; }
+  .lb-panel {
+    position: relative;
+    width: min(1080px, 100%);
+    height: min(720px, 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    cursor: default;
+  }
+  .lb-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .lb-close:hover { border-color: var(--ink-faint); }
+  .lb-close svg { width: 18px; height: 18px; }
+  .lb-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 16px 60px; overflow: hidden; background: var(--wall); }
   .lb-stage img {
     max-height: 100%;
     max-width: 100%;
@@ -911,26 +942,51 @@
   @keyframes lb-spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .lb-spinner { animation-duration: 2.4s; } }
   .lb-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
     background: var(--paper);
     border: 1px solid var(--line);
     color: var(--ink);
     width: 44px;
     height: 44px;
-    flex: 0 0 44px;
     font-size: 20px;
     cursor: pointer;
     border-radius: 999px;
   }
   .lb-arrow:hover { border-color: var(--ink-faint); }
-  #lb-prev { position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 1; }
-  #lb-next { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 1; }
-  .lb-stage { padding-inline: 56px; }
-  .lb-bottom { display: flex; flex-direction: column; gap: 12px; align-items: center; }
-  .lb-desc { color: var(--ink-soft); font-size: 15px; text-align: center; max-width: 60ch; margin: 0; }
-  .thumbs { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
+  #lb-prev { left: 12px; }
+  #lb-next { right: 12px; }
+  .lb-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    padding: 64px 28px 28px;
+    overflow-y: auto;
+  }
+  .lb-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.25; }
+  html[lang="km"] .lb-title { font-family: var(--font-khmer); font-weight: 600; font-size: 21px; line-height: 1.5; }
+  .lb-desc { color: var(--ink-soft); font-size: 15px; margin: 0; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
   .thumbs button { padding: 0; border: 2px solid transparent; background: none; cursor: pointer; flex: 0 0 auto; }
   .thumbs button[aria-current="true"] { border-color: var(--ink); }
-  .thumbs img { width: 56px; height: 56px; object-fit: cover; }
+  .thumbs img { width: 64px; height: 64px; object-fit: cover; }
+  @media (max-width: 760px) {
+    .lb { padding: calc(env(safe-area-inset-top, 0px) + 40px) 0 0; align-items: end; }
+    .lb-panel {
+      height: 100%;
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 1fr) auto;
+      border-width: 1px 0 0;
+      border-radius: 14px 14px 0 0;
+    }
+    .lb-stage { padding: 56px 12px 12px; }
+    .lb-side { padding: 16px var(--gutter-r) calc(env(safe-area-inset-bottom, 0px) + 20px) var(--gutter-l); max-height: 42vh; }
+    .lb-title { font-size: 21px; }
+    html[lang="km"] .lb-title { font-size: 18px; }
+  }
 
   @media (max-width: 860px) {
     .svc-grid { grid-template-columns: 1fr; }
@@ -963,7 +1019,6 @@
     .item .name { font-size: 16px; }
     html[lang="km"] .item .name { font-size: 15px; }
     .lb-arrow { display: none; }
-    .lb-stage { padding-inline: 0; }
   }
   @media (max-width: 520px) {
     .hero-facts { flex-direction: column; gap: 10px; }
@@ -972,6 +1027,27 @@
     html { scroll-behavior: auto; }
     .item img { transition: none; }
     .item:hover img { transform: none; }
+  }
+  /* Rounded corners: a small, consistent radius on every photo, card and button.
+     Pill-shaped buttons and round icons keep their own shapes. */
+  :root { --radius: 4px; --radius-lg: 8px; }
+  .btn,
+  .craft-photo,
+  .item .ph,
+  .mark,
+  .rv-card,
+  .invite-photo,
+  .map-frame,
+  .thumbs button,
+  .thumbs img,
+  .lb-stage img,
+  .copy-toast { border-radius: var(--radius); }
+  .svc,
+  .visit-card,
+  .lb-panel { border-radius: var(--radius-lg); overflow: hidden; }
+  .invite-photo::after { border-radius: 2px; }
+  @media (max-width: 760px) {
+    .lb-panel { border-radius: 14px 14px 0 0; }
   }
 </style>
 
@@ -1083,7 +1159,7 @@
         </div>
       </div>
       <ol class="ps-strip" id="ps-strip" tabindex="0">
-        <li class="ps-card"><a href="process/#form-grain"><span class="ps-photo"><img src="images/process/form-grain-sm.jpg" alt="Bags of 99.99% silver grain, 10 kg each" loading="lazy" width="720" height="480"><span class="ps-num">1</span></span><span class="ps-cap"><span class="t-en" lang="en">Silver grain, 99.99% pure</span><span class="t-km" lang="km">គ្រាប់ប្រាក់សុទ្ធ 99.99%</span></span></a></li><li class="ps-card"><a href="process/#step-1"><span class="ps-photo"><img src="images/process/step-01-sm.jpg" alt="Weighing the silver grain before melting" loading="lazy" width="720" height="480"><span class="ps-num">2</span></span><span class="ps-cap"><span class="t-en" lang="en">Weighing the silver grain before melting</span><span class="t-km" lang="km">ថ្លឹងគ្រាប់ប្រាក់ មុនពេលរំលាយ</span></span></a></li><li class="ps-card"><a href="process/#step-2"><span class="ps-photo"><img src="images/process/step-02-sm.jpg" alt="Grain in the crucible over a charcoal fire" loading="lazy" width="720" height="480"><span class="ps-num">3</span></span><span class="ps-cap"><span class="t-en" lang="en">Grain in the crucible over a charcoal fire</span><span class="t-km" lang="km">គ្រាប់ប្រាក់ក្នុងឆ្នាំងរំលាយ លើភ្លើងធ្យូង</span></span></a></li><li class="ps-card"><a href="process/#step-3"><span class="ps-photo"><img src="images/process/step-03-sm.jpg" alt="Pouring the molten silver" loading="lazy" width="720" height="480"><span class="ps-num">4</span></span><span class="ps-cap"><span class="t-en" lang="en">Pouring the molten silver</span><span class="t-km" lang="km">ចាក់ប្រាក់រលាយ</span></span></a></li><li class="ps-card"><a href="process/#step-4"><span class="ps-photo"><img src="images/process/step-04-sm.jpg" alt="The bar comes out of the mould" loading="lazy" width="720" height="480"><span class="ps-num">5</span></span><span class="ps-cap"><span class="t-en" lang="en">The bar comes out of the mould</span><span class="t-km" lang="km">ដុំប្រាក់ចេញពីពុម្ព</span></span></a></li><li class="ps-card"><a href="process/#form-bar"><span class="ps-photo"><img src="images/process/form-bar-sm.jpg" alt="Silver bars, each marked with its weight" loading="lazy" width="720" height="480"><span class="ps-num">6</span></span><span class="ps-cap"><span class="t-en" lang="en">Silver bars, cast in the mould</span><span class="t-km" lang="km">ដុំប្រាក់ ដែលចាក់ចេញពីពុម្ព</span></span></a></li><li class="ps-card"><a href="process/#step-5"><span class="ps-photo"><img src="images/process/step-05-sm.jpg" alt="Pressing the bar into a sheet with a rolling mill" loading="lazy" width="720" height="480"><span class="ps-num">7</span></span><span class="ps-cap"><span class="t-en" lang="en">Pressing the bar into a sheet with a rolling mill</span><span class="t-km" lang="km">សង្កត់ដុំប្រាក់ជាបន្ទះ ដោយម៉ាស៊ីនកិន</span></span></a></li><li class="ps-card"><a href="process/#form-sheet"><span class="ps-photo"><img src="images/process/form-sheet-sm.jpg" alt="A stack of pressed silver sheet on a scale" loading="lazy" width="720" height="480"><span class="ps-num">8</span></span><span class="ps-cap"><span class="t-en" lang="en">Silver sheet, rolled thin and even</span><span class="t-km" lang="km">បន្ទះប្រាក់ ដែលកិនឱ្យស្តើង និងស្មើ</span></span></a></li><li class="ps-card"><a href="process/#step-6"><span class="ps-photo"><img src="images/process/step-06-sm.jpg" alt="Cutting the sheet into shape" loading="lazy" width="720" height="480"><span class="ps-num">9</span></span><span class="ps-cap"><span class="t-en" lang="en">Cutting the sheet into shape</span><span class="t-km" lang="km">កាត់បន្ទះប្រាក់តាមរាង</span></span></a></li><li class="ps-card"><a href="process/#step-7"><span class="ps-photo"><img src="images/process/step-07-sm.jpg" alt="Hammering a part into form" loading="lazy" width="720" height="480"><span class="ps-num">10</span></span><span class="ps-cap"><span class="t-en" lang="en">Hammering a part into form</span><span class="t-km" lang="km">វាយដំផ្នែកមួយឱ្យចេញជារាង</span></span></a></li><li class="ps-card"><a href="process/#step-8"><span class="ps-photo"><img src="images/process/step-08-sm.jpg" alt="Shaping the form by hand" loading="lazy" width="720" height="480"><span class="ps-num">11</span></span><span class="ps-cap"><span class="t-en" lang="en">Shaping the form by hand</span><span class="t-km" lang="km">តម្រូវរាងដោយដៃ</span></span></a></li><li class="ps-card"><a href="process/#step-9"><span class="ps-photo"><img src="images/process/step-09-sm.jpg" alt="A master silversmith" loading="lazy" width="720" height="480"><span class="ps-num">12</span></span><span class="ps-cap"><span class="t-en" lang="en">A master silversmith</span><span class="t-km" lang="km">ជាងប្រាក់ជំនាញ</span></span></a></li><li class="ps-card"><a href="process/#step-10"><span class="ps-photo"><img src="images/process/step-10-sm.jpg" alt="Laying out the pattern" loading="lazy" width="720" height="480"><span class="ps-num">13</span></span><span class="ps-cap"><span class="t-en" lang="en">Laying out the pattern</span><span class="t-km" lang="km">គូរលំនាំ</span></span></a></li><li class="ps-card"><a href="process/#step-11"><span class="ps-photo"><img src="images/process/step-11-sm.jpg" alt="Carving a tray, line by line" loading="lazy" width="720" height="480"><span class="ps-num">14</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving a tray, line by line</span><span class="t-km" lang="km">ឆ្លាក់ថាស ម្តងមួយបន្ទាត់ៗ</span></span></a></li><li class="ps-card"><a href="process/#step-12"><span class="ps-photo"><img src="images/process/step-12-sm.jpg" alt="Carving a large jar" loading="lazy" width="720" height="480"><span class="ps-num">15</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving a large jar</span><span class="t-km" lang="km">ឆ្លាក់ក្អមធំ</span></span></a></li><li class="ps-card"><a href="process/#step-13"><span class="ps-photo"><img src="images/process/step-13-sm.jpg" alt="Carving the fine details" loading="lazy" width="720" height="480"><span class="ps-num">16</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving the fine details</span><span class="t-km" lang="km">ឆ្លាក់លម្អិតតូចៗ</span></span></a></li><li class="ps-card"><a href="process/#step-14"><span class="ps-photo"><img src="images/process/step-14-sm.jpg" alt="Joining the small parts together" loading="lazy" width="720" height="480"><span class="ps-num">17</span></span><span class="ps-cap"><span class="t-en" lang="en">Joining the small parts together</span><span class="t-km" lang="km">ផ្គុំផ្នែកតូចៗចូលគ្នា</span></span></a></li><li class="ps-card"><a href="process/#step-15"><span class="ps-photo"><img src="images/process/step-15-sm.jpg" alt="Carving small figures" loading="lazy" width="720" height="480"><span class="ps-num">18</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving small figures</span><span class="t-km" lang="km">ឆ្លាក់រូបតូចៗ</span></span></a></li><li class="ps-card"><a href="process/#step-16"><span class="ps-photo"><img src="images/process/step-16-sm.jpg" alt="Finishing the pattern on a vase" loading="lazy" width="720" height="480"><span class="ps-num">19</span></span><span class="ps-cap"><span class="t-en" lang="en">Finishing the pattern on a vase</span><span class="t-km" lang="km">បញ្ចប់លំនាំលើថូ</span></span></a></li><li class="ps-card"><a href="process/#step-17"><span class="ps-photo"><img src="images/process/step-17-sm.jpg" alt="Carving a piece fixed on a wooden block" loading="lazy" width="720" height="480"><span class="ps-num">20</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving a piece fixed on a wooden block</span><span class="t-km" lang="km">ឆ្លាក់ស្នាដៃ ដែលភ្ជាប់លើដុំឈើ</span></span></a></li><li class="ps-card"><a href="process/#step-18"><span class="ps-photo"><img src="images/process/step-18-sm.jpg" alt="In the workshop" loading="lazy" width="720" height="480"><span class="ps-num">21</span></span><span class="ps-cap"><span class="t-en" lang="en">In the workshop</span><span class="t-km" lang="km">នៅក្នុងរោងជាង</span></span></a></li><li class="ps-card"><a href="process/#step-19"><span class="ps-photo"><img src="images/process/step-19-sm.jpg" alt="A finished silver elephant in our shop" loading="lazy" width="720" height="480"><span class="ps-num">22</span></span><span class="ps-cap"><span class="t-en" lang="en">A finished silver elephant in our shop</span><span class="t-km" lang="km">ដំរីប្រាក់ដែលបានបញ្ចប់ នៅក្នុងហាងរបស់យើង</span></span></a></li><li class="ps-card"><a href="process/#step-20"><span class="ps-photo"><img src="images/process/step-20-sm.jpg" alt="A finished elephant head" loading="lazy" width="720" height="480"><span class="ps-num">23</span></span><span class="ps-cap"><span class="t-en" lang="en">A finished elephant head</span><span class="t-km" lang="km">ក្បាលដំរី ដែលបានបញ្ចប់</span></span></a></li>
+        <li class="ps-card"><a href="process/#form-grain"><span class="ps-photo"><img src="images/process/form-grain-sm.jpg" alt="Bags of 99.99% silver grain, 10 kg each" loading="lazy" width="900" height="600"><span class="ps-num">1</span></span><span class="ps-cap"><span class="t-en" lang="en">Silver grain, 99.99% pure</span><span class="t-km" lang="km">គ្រាប់ប្រាក់សុទ្ធ 99.99%</span></span></a></li><li class="ps-card"><a href="process/#step-1"><span class="ps-photo"><img src="images/process/step-01-sm.jpg" alt="Weighing the silver grain before melting" loading="lazy" width="900" height="600"><span class="ps-num">2</span></span><span class="ps-cap"><span class="t-en" lang="en">Weighing the silver grain before melting</span><span class="t-km" lang="km">ថ្លឹងគ្រាប់ប្រាក់ មុនពេលរំលាយ</span></span></a></li><li class="ps-card"><a href="process/#step-2"><span class="ps-photo"><img src="images/process/step-02-sm.jpg" alt="Grain in the crucible over a charcoal fire" loading="lazy" width="900" height="600"><span class="ps-num">3</span></span><span class="ps-cap"><span class="t-en" lang="en">Grain in the crucible over a charcoal fire</span><span class="t-km" lang="km">គ្រាប់ប្រាក់ក្នុងឆ្នាំងរំលាយ លើភ្លើងធ្យូង</span></span></a></li><li class="ps-card"><a href="process/#step-3"><span class="ps-photo"><img src="images/process/step-03-sm.jpg" alt="Pouring the molten silver" loading="lazy" width="900" height="600"><span class="ps-num">4</span></span><span class="ps-cap"><span class="t-en" lang="en">Pouring the molten silver</span><span class="t-km" lang="km">ចាក់ប្រាក់រលាយ</span></span></a></li><li class="ps-card"><a href="process/#step-4"><span class="ps-photo"><img src="images/process/step-04-sm.jpg" alt="The bar comes out of the mould" loading="lazy" width="900" height="600"><span class="ps-num">5</span></span><span class="ps-cap"><span class="t-en" lang="en">The bar comes out of the mould</span><span class="t-km" lang="km">ដុំប្រាក់ចេញពីពុម្ព</span></span></a></li><li class="ps-card"><a href="process/#form-bar"><span class="ps-photo"><img src="images/process/form-bar-sm.jpg" alt="Silver bars, each marked with its weight" loading="lazy" width="900" height="600"><span class="ps-num">6</span></span><span class="ps-cap"><span class="t-en" lang="en">Silver bars, cast in the mould</span><span class="t-km" lang="km">ដុំប្រាក់ ដែលចាក់ចេញពីពុម្ព</span></span></a></li><li class="ps-card"><a href="process/#step-5"><span class="ps-photo"><img src="images/process/step-05-sm.jpg" alt="Pressing the bar into a sheet with a rolling mill" loading="lazy" width="900" height="600"><span class="ps-num">7</span></span><span class="ps-cap"><span class="t-en" lang="en">Pressing the bar into a sheet with a rolling mill</span><span class="t-km" lang="km">សង្កត់ដុំប្រាក់ជាបន្ទះ ដោយម៉ាស៊ីនកិន</span></span></a></li><li class="ps-card"><a href="process/#form-sheet"><span class="ps-photo"><img src="images/process/form-sheet-sm.jpg" alt="A stack of pressed silver sheet on a scale" loading="lazy" width="900" height="600"><span class="ps-num">8</span></span><span class="ps-cap"><span class="t-en" lang="en">Silver sheet, rolled thin and even</span><span class="t-km" lang="km">បន្ទះប្រាក់ ដែលកិនឱ្យស្តើង និងស្មើ</span></span></a></li><li class="ps-card"><a href="process/#step-6"><span class="ps-photo"><img src="images/process/step-06-sm.jpg" alt="Cutting the sheet into shape" loading="lazy" width="900" height="600"><span class="ps-num">9</span></span><span class="ps-cap"><span class="t-en" lang="en">Cutting the sheet into shape</span><span class="t-km" lang="km">កាត់បន្ទះប្រាក់តាមរាង</span></span></a></li><li class="ps-card"><a href="process/#step-7"><span class="ps-photo"><img src="images/process/step-07-sm.jpg" alt="Hammering a part into form" loading="lazy" width="900" height="600"><span class="ps-num">10</span></span><span class="ps-cap"><span class="t-en" lang="en">Hammering a part into form</span><span class="t-km" lang="km">វាយដំផ្នែកមួយឱ្យចេញជារាង</span></span></a></li><li class="ps-card"><a href="process/#step-8"><span class="ps-photo"><img src="images/process/step-08-sm.jpg" alt="Shaping the form by hand" loading="lazy" width="900" height="600"><span class="ps-num">11</span></span><span class="ps-cap"><span class="t-en" lang="en">Shaping the form by hand</span><span class="t-km" lang="km">តម្រូវរាងដោយដៃ</span></span></a></li><li class="ps-card"><a href="process/#step-9"><span class="ps-photo"><img src="images/process/step-09-sm.jpg" alt="A master silversmith" loading="lazy" width="900" height="600"><span class="ps-num">12</span></span><span class="ps-cap"><span class="t-en" lang="en">A master silversmith</span><span class="t-km" lang="km">ជាងប្រាក់ជំនាញ</span></span></a></li><li class="ps-card"><a href="process/#step-10"><span class="ps-photo"><img src="images/process/step-10-sm.jpg" alt="Laying out the pattern" loading="lazy" width="900" height="600"><span class="ps-num">13</span></span><span class="ps-cap"><span class="t-en" lang="en">Laying out the pattern</span><span class="t-km" lang="km">គូរលំនាំ</span></span></a></li><li class="ps-card"><a href="process/#step-11"><span class="ps-photo"><img src="images/process/step-11-sm.jpg" alt="Carving a tray, line by line" loading="lazy" width="900" height="600"><span class="ps-num">14</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving a tray, line by line</span><span class="t-km" lang="km">ឆ្លាក់ថាស ម្តងមួយបន្ទាត់ៗ</span></span></a></li><li class="ps-card"><a href="process/#step-12"><span class="ps-photo"><img src="images/process/step-12-sm.jpg" alt="Carving a large jar" loading="lazy" width="900" height="600"><span class="ps-num">15</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving a large jar</span><span class="t-km" lang="km">ឆ្លាក់ក្អមធំ</span></span></a></li><li class="ps-card"><a href="process/#step-13"><span class="ps-photo"><img src="images/process/step-13-sm.jpg" alt="Carving the fine details" loading="lazy" width="900" height="600"><span class="ps-num">16</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving the fine details</span><span class="t-km" lang="km">ឆ្លាក់លម្អិតតូចៗ</span></span></a></li><li class="ps-card"><a href="process/#step-14"><span class="ps-photo"><img src="images/process/step-14-sm.jpg" alt="Joining the small parts together" loading="lazy" width="900" height="600"><span class="ps-num">17</span></span><span class="ps-cap"><span class="t-en" lang="en">Joining the small parts together</span><span class="t-km" lang="km">ផ្គុំផ្នែកតូចៗចូលគ្នា</span></span></a></li><li class="ps-card"><a href="process/#step-15"><span class="ps-photo"><img src="images/process/step-15-sm.jpg" alt="Carving small figures" loading="lazy" width="900" height="600"><span class="ps-num">18</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving small figures</span><span class="t-km" lang="km">ឆ្លាក់រូបតូចៗ</span></span></a></li><li class="ps-card"><a href="process/#step-16"><span class="ps-photo"><img src="images/process/step-16-sm.jpg" alt="Finishing the pattern on a vase" loading="lazy" width="900" height="600"><span class="ps-num">19</span></span><span class="ps-cap"><span class="t-en" lang="en">Finishing the pattern on a vase</span><span class="t-km" lang="km">បញ្ចប់លំនាំលើថូ</span></span></a></li><li class="ps-card"><a href="process/#step-17"><span class="ps-photo"><img src="images/process/step-17-sm.jpg" alt="Carving a piece fixed on a wooden block" loading="lazy" width="900" height="600"><span class="ps-num">20</span></span><span class="ps-cap"><span class="t-en" lang="en">Carving a piece fixed on a wooden block</span><span class="t-km" lang="km">ឆ្លាក់ស្នាដៃ ដែលភ្ជាប់លើដុំឈើ</span></span></a></li><li class="ps-card"><a href="process/#step-18"><span class="ps-photo"><img src="images/process/step-18-sm.jpg" alt="In the workshop" loading="lazy" width="900" height="600"><span class="ps-num">21</span></span><span class="ps-cap"><span class="t-en" lang="en">In the workshop</span><span class="t-km" lang="km">នៅក្នុងរោងជាង</span></span></a></li><li class="ps-card"><a href="process/#step-19"><span class="ps-photo"><img src="images/process/step-19-sm.jpg" alt="A finished silver elephant in our shop" loading="lazy" width="900" height="600"><span class="ps-num">22</span></span><span class="ps-cap"><span class="t-en" lang="en">A finished silver elephant in our shop</span><span class="t-km" lang="km">ដំរីប្រាក់ដែលបានបញ្ចប់ នៅក្នុងហាងរបស់យើង</span></span></a></li><li class="ps-card"><a href="process/#step-20"><span class="ps-photo"><img src="images/process/step-20-sm.jpg" alt="A finished elephant head" loading="lazy" width="900" height="600"><span class="ps-num">23</span></span><span class="ps-cap"><span class="t-en" lang="en">A finished elephant head</span><span class="t-km" lang="km">ក្បាលដំរី ដែលបានបញ្ចប់</span></span></a></li>
       </ol>
       <a class="btn solid ps-more" href="process/"><span class="t-en" lang="en">Read the full story</span><span class="t-km" lang="km">អានរឿងពេញ</span></a>
     </div>
@@ -1177,7 +1253,7 @@
       </div>
       <div class="loc-grid">
         <div class="map-frame">
-          <iframe id="map-iframe" src="https://maps.google.com/maps?q=11.5610399,104.9349387&amp;z=17&amp;output=embed" title="Sothea Khmer Silver Handicrafts on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen=""></iframe>
+          <iframe id="map-iframe" src="https://maps.google.com/maps?q=Sothea+Khmer+Silver+Handicrafts%2C+Preah+Sisowath+Quay%2C+Phnom+Penh&amp;ll=11.5610399,104.9349387&amp;z=17&amp;output=embed" title="Sothea Khmer Silver Handicrafts on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen=""></iframe>
         </div>
         <aside class="visit-card">
           <img class="visit-sign" id="sign-img" src="images/sign.jpg" data-t-alt="signCaption" alt="Look for our blue and gold sign" loading="lazy" width="1400" height="420">
@@ -1232,19 +1308,22 @@
 </footer>
 
 <div class="lb" id="lb" hidden="" role="dialog" aria-modal="true" aria-labelledby="lb-title">
-  <div class="lb-top">
-    <span class="lb-title" id="lb-title"></span>
-    <button class="btn" id="lb-close" type="button" data-t="close">Close</button>
-  </div>
-  <div class="lb-stage">
-    <button class="lb-arrow" id="lb-prev" type="button" aria-label="Previous">‹</button>
-    <img id="lb-img" src="" alt="">
-    <div class="lb-spinner" id="lb-spinner" role="status" aria-label="Loading" hidden=""></div>
-    <button class="lb-arrow" id="lb-next" type="button" aria-label="Next">›</button>
-  </div>
-  <div class="lb-bottom">
-    <p class="lb-desc" id="lb-desc"></p>
-    <div class="thumbs" id="lb-thumbs"></div>
+  <div class="lb-panel">
+    <button class="lb-close" id="lb-close" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <span data-t="close">Close</span>
+    </button>
+    <div class="lb-stage">
+      <button class="lb-arrow" id="lb-prev" type="button" aria-label="Previous">‹</button>
+      <img id="lb-img" src="" alt="">
+      <div class="lb-spinner" id="lb-spinner" role="status" aria-label="Loading" hidden=""></div>
+      <button class="lb-arrow" id="lb-next" type="button" aria-label="Next">›</button>
+    </div>
+    <div class="lb-side">
+      <h3 class="lb-title" id="lb-title"></h3>
+      <p class="lb-desc" id="lb-desc"></p>
+      <div class="thumbs" id="lb-thumbs"></div>
+    </div>
   </div>
 </div>
 
@@ -1575,6 +1654,7 @@
      Look up a Place ID with Google's Place ID Finder:
      https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder
      A Place ID set in Sanity replaces this one. */
+  const MAP_PLACE_QUERY = "Sothea Khmer Silver Handicrafts, Preah Sisowath Quay, Phnom Penh";
   const GOOGLE_PLACE_ID = "ChIJ9dDIRTRRCTERVt5mjfRG_6c";
   function setReviewLinks(placeId) {
     if (!placeId) return;
@@ -2001,9 +2081,23 @@
     lb.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("lb-close").focus();
+    // Let the browser's Back button (and the phone's back gesture) close the viewer.
+    try { history.pushState({ sotheaViewer: true }, ""); } catch (e) {}
   }
 
   function closeLb() {
+    if (lb.hidden) return;
+    // If the viewer added a history step, step back over it so Back still means "previous page".
+    if (history.state && history.state.sotheaViewer) {
+      history.back();
+      return;
+    }
+    hideLb();
+  }
+
+  window.addEventListener("popstate", () => { if (!lb.hidden) hideLb(); });
+
+  function hideLb() {
     lbToken++;
     lb.hidden = true;
     lbImg.removeAttribute("src");
@@ -2019,10 +2113,11 @@
   document.getElementById("lb-close").addEventListener("click", closeLb);
   document.getElementById("lb-prev").addEventListener("click", () => showPhoto(photo - 1, -1));
   document.getElementById("lb-next").addEventListener("click", () => showPhoto(photo + 1, 1));
-  lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
-  document.addEventListener("keydown", e => {
+  // Clicking the dimmed page around the panel closes the viewer.
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  window.addEventListener("keydown", e => {
     if (lb.hidden) return;
-    if (e.key === "Escape") closeLb();
+    if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); closeLb(); return; }
     if (e.key === "ArrowLeft") showPhoto(photo - 1, -1);
     if (e.key === "ArrowRight") showPhoto(photo + 1, 1);
   });
@@ -2224,9 +2319,12 @@
         SOCIAL[key].url = typeof v === "string" ? v.trim() : "";
       });
     }
+    // Search the map by the shop's name, so the pin shows "Sothea Khmer Silver Handicrafts".
+    // The coordinates from Sanity only steer the map to the right spot.
     const frame = document.getElementById("map-iframe");
     if (frame && typeof s.latitude === "number" && typeof s.longitude === "number") {
-      frame.src = "https://maps.google.com/maps?q=" + s.latitude + "," + s.longitude + "&z=17&output=embed";
+      frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(MAP_PLACE_QUERY) +
+        "&ll=" + s.latitude + "," + s.longitude + "&z=17&output=embed";
     }
 
     if (s.svcBackgroundUrl) {
