@@ -1,5 +1,5 @@
-import {defineCliConfig} from 'sanity/cli'
-import {projectId, dataset} from './project.js'
+import { defineCliConfig } from "sanity/cli";
+import { projectId, dataset } from "./project.js";
 
 export default defineCliConfig({
   api: {
@@ -7,6 +7,7 @@ export default defineCliConfig({
     dataset,
   },
   deployment: {
+    appId: "wjdyfeh9nhsd06mlp3vuk5uv",
     autoUpdates: true,
   },
-})
+});
