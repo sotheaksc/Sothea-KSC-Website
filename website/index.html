@@ -1261,7 +1261,7 @@
       rvAll: "មើលមតិទាំងអស់លើ Google",
       rvSource: "មតិលើ Google",
       rvWrite: "សរសេរមតិ",
-      rvCount: n => "មតិលើ Google " + khNum(n),
+      rvCount: n => "មតិលើ Google " + n,
       navServices: "សេវាកម្ម",
       svcEyebrow: "សេវាកម្ម",
       svcTitle: "សេវាកម្មធ្វើតាមការកុម្ម៉ង់ និងលោហៈ",
@@ -1660,7 +1660,7 @@
     score.hidden = !showScore;
     box.hidden = !showScore;
     if (showScore) {
-      score.textContent = lang === "km" ? khNum(r.toFixed(1)) : r.toFixed(1);
+      score.textContent = r.toFixed(1); // Western digits in both languages, as Google shows them
       box.innerHTML = STAR.repeat(Math.round(r));
       box.setAttribute("aria-label", r.toFixed(1) + " / 5");
     }
