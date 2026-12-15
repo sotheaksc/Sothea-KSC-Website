@@ -21,11 +21,9 @@
     return root.lang === "km" ? "km" : "en";
   }
 
+  // Light is the default. Dark only when the visitor picks it with the theme button.
   function isDark() {
-    var t = root.dataset.theme;
-    if (t === "dark") return true;
-    if (t === "light") return false;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return root.dataset.theme === "dark";
   }
 
   function paintLang() {
@@ -59,10 +57,6 @@
     save("sothea-theme", next);
     paintTheme();
   });
-
-  try {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintTheme);
-  } catch (e) { /* older browsers */ }
 
   paintLang();
   paintTheme();
