@@ -156,3 +156,8 @@ html[lang="km"] .ps-cap {
     transition: none;
   }
 }
+
+/* ---------- Rounded corners (same small radius as the homepage) ---------- */
+.ps-photo {
+  border-radius: var(--radius, 4px);
+}

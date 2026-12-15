@@ -87,3 +87,9 @@ html[lang="km"] .bl-title {
     transition: none;
   }
 }
+
+/* ---------- Rounded corners (same small radius as the homepage) ---------- */
+.bl-card a {
+  border-radius: 8px;
+  overflow: hidden;
+}

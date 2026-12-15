@@ -435,3 +435,37 @@ html[lang="km"] .pb-cta h2 {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Rounded corners (same small radius as the homepage) ---------- */
+.btn,
+.pb-fig a,
+.pb-fig img,
+.pb-overview a,
+.pb-overview img {
+  border-radius: 4px;
+}
+
+.pb-fig a,
+.pb-overview a {
+  overflow: hidden;
+}
+
+.pb-cta {
+  border-radius: 8px;
+}
+
+/* ---------- Tall photos (silver grain, bar, sheet): show the whole photo, never crop ---------- */
+.pb-fig.is-portrait a {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+}
+
+.pb-fig.is-portrait img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(82vh, 780px);
+  aspect-ratio: auto;
+  object-fit: contain;
+}
