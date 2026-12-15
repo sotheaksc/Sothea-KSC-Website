@@ -1,9 +1,22 @@
 {
-  // Cloudflare settings: publish only the "website" folder as a static site.
+  // Cloudflare settings: publish the "website" folder as a static site,
+  // with a small Worker that answers /api/google-rating.
   "name": "sothea-ksc-website",
+  "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./website",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Not secret: the shop's public Google Place ID.
+  // The API key is NOT here. It is a secret named GOOGLE_PLACES_API_KEY,
+  // set in Cloudflare: Workers & Pages > sothea-ksc-website > Settings > Variables and Secrets.
+  "vars": {
+    "GOOGLE_PLACE_ID": "ChIJ9dDIRTRRCTERVt5mjfRG_6c"
+  },
+  "observability": {
+    "enabled": true
   }
 }
