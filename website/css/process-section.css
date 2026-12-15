@@ -9,6 +9,12 @@ html[lang="km"] .t-en {
   display: none;
 }
 
+/* ---------- Homepage: "Our process" follows straight on from "Our craft",
+   so it drops most of its top spacing instead of doubling the gap ---------- */
+.section.process {
+  padding-top: 16px;
+}
+
 /* ---------- Three forms of silver: grain -> bar -> sheet ---------- */
 .pf-row {
   list-style: none;
