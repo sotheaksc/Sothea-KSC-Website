@@ -1,4 +1,9 @@
 {
+  "removeProducts": ["product-27", "product-34"],
+  "categoryMerges": [
+    { "into": "category-jewelry", "from": ["category-earrings"],
+      "key": "jewelry", "en": "Jewelry", "km": "គ្រឿងអលង្ការ" }
+  ],
   "newCategories": [
     { "id": "category-boxes", "key": "boxes", "order": 45,
       "en": "Boxes", "km": "ប្រអប់", "after": "vessels" },
@@ -8,15 +13,15 @@
       "en": "Awards & gifts", "km": "រង្វាន់ និងកាដូ", "after": "handbags" }
   ],
   "newProducts": [
-    { "id": "product-40", "cat": "awards", "keepExposure": true, "order": 900,
+    { "id": "product-40", "cat": "awards", "keepExposure": true, "customOrder": true, "order": 900,
       "en": ["Silver chrome award plate", "An engraved copper award plate with a silver chrome finish and a raised emblem."],
       "km": ["ថាសរង្វាន់ ក្រូមពណ៌ប្រាក់", "ថាសរង្វាន់ទង់ដែងឆ្លាក់ ស្រោបក្រូមពណ៌ប្រាក់ មានរូបតំណាងផុស។"],
       "photos": [["award copper plate chrome silver 1.jpg", "award-plate-silver-1"], ["award copper plate chrome silver 2.jpg", "award-plate-silver-2"]] },
-    { "id": "product-41", "cat": "awards", "keepExposure": true, "order": 910,
+    { "id": "product-41", "cat": "awards", "keepExposure": true, "customOrder": true, "order": 910,
       "en": ["Gold chrome award plate", "An engraved copper award plate with a gold chrome finish and a raised emblem."],
       "km": ["ថាសរង្វាន់ ក្រូមពណ៌មាស", "ថាសរង្វាន់ទង់ដែងឆ្លាក់ ស្រោបក្រូមពណ៌មាស មានរូបតំណាងផុស។"],
-      "photos": [["award copper plate chrome gold 1.jpg", "award-plate-gold-1"], ["award copper plate chrome gold 2.jpg", "award-plate-gold-2"]] },
-    { "id": "product-42", "cat": "awards", "keepExposure": true, "order": 920,
+      "photos": [["award copper plate chrome gold 2.jpg", "award-plate-gold-2"], ["award copper plate chrome gold 1.jpg", "award-plate-gold-1"]] },
+    { "id": "product-42", "cat": "awards", "keepExposure": true, "customOrder": true, "order": 920,
       "en": ["Bronze chrome award plate", "An engraved copper award plate with a bronze chrome finish and a raised emblem."],
       "km": ["ថាសរង្វាន់ ក្រូមពណ៌សំរិទ្ធ", "ថាសរង្វាន់ទង់ដែងឆ្លាក់ ស្រោបក្រូមពណ៌សំរិទ្ធ មានរូបតំណាងផុស។"],
       "photos": [["award copper plate chrome bronze 1.jpg", "award-plate-bronze-1"], ["award copper plate chrome bronze 2.jpg", "award-plate-bronze-2"]] },
