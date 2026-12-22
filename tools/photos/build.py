@@ -4,8 +4,9 @@ Usage (from the repo root):
     python3 tools/photos/build.py --new "path/to/Photos 21-Dec-26" --edit-out "path/to/Photos 21-Dec-26/edit"
 
 What it does:
-  1. New shoot: each photo listed in catalog.json gets match_brightness, the
-     mark, and is saved to website/images/p/<short-name>.jpg.
+  1. New shoot: each photo listed in catalog.json gets match_brightness (unless
+     the product sets "keepExposure": true), the mark, and is saved to
+     website/images/p/<short-name>.jpg.
   2. Photos already on the website get the mark once. Files that already have
      it are listed in marked.txt, so running the script again never adds a
      second mark.
@@ -36,6 +37,11 @@ CRAFT_CARD = (364, 364)
 SERVICE_CARD = (367, 230)
 SIGN_WIDTH = 466
 PROCESS_FIGURE_WIDTH = 760
+
+# Service card photos made from a new-shoot photo: file -> (source photo, crop box).
+SERVICE_PHOTOS = {
+    "services-chrome.jpg": ("handbag chrome gold 2.jpg", (0, 437, 960, 1037)),
+}
 FORM_FIGURE_WIDTH = 520
 
 
@@ -49,9 +55,9 @@ def save(img: Image.Image, path: Path, quality: int = 88) -> None:
     img.save(path, "JPEG", quality=quality, optimize=True, progressive=True)
 
 
-def mark_in_frame(img: Image.Image, frame) -> Image.Image:
+def mark_in_frame(img: Image.Image, frame, only_cropped: bool = False) -> Image.Image:
     box, shown_w = cover_visible_box(*img.size, *frame)
-    return add_mark(img, shown_w, box)
+    return add_mark(img, shown_w, box, only_cropped)
 
 
 def mark_full(img: Image.Image, shown_width: float) -> Image.Image:
@@ -66,13 +72,21 @@ def process_new(folder: Path, catalog: dict, marked: set, edit_out: Path = None)
     for product in catalog["newProducts"]:
         for source_name, name in product["photos"]:
             img = ImageOps.exif_transpose(Image.open(folder / source_name)).convert("RGB")
-            img = mark_in_frame(match_brightness(img), PRODUCT_CARD)
+            if not product.get("keepExposure"):
+                img = match_brightness(img)
+            img = mark_in_frame(img, PRODUCT_CARD)
             rel = f"p/{name}.jpg"
             save(img, IMAGES / rel)
             if edit_out:
                 save(img, edit_out / source_name, quality=92)
             marked.add(rel)
             written.append(rel)
+    for target, (source_name, box) in SERVICE_PHOTOS.items():
+        img = ImageOps.exif_transpose(Image.open(folder / source_name)).convert("RGB")
+        img = mark_in_frame(match_brightness(img).crop(box), SERVICE_CARD, only_cropped=True)
+        save(img, IMAGES / target)
+        marked.add(target)
+        written.append(target)
     return written
 
 
@@ -81,8 +95,7 @@ def mark_existing(marked: set) -> list:
     for f in sorted((IMAGES / "p").glob("*.jpg")):
         jobs.append((f, lambda im: mark_in_frame(im, PRODUCT_CARD)))
     for name in ("a1.jpg", "b34.jpg", "b14.jpg"):          # craft photos in Sanity
-        jobs.append((IMAGES / name, lambda im: mark_in_frame(im, CRAFT_CARD)))
-    jobs.append((IMAGES / "services-chrome.jpg", lambda im: mark_in_frame(im, SERVICE_CARD)))
+        jobs.append((IMAGES / name, lambda im: mark_in_frame(im, CRAFT_CARD, only_cropped=True)))
     jobs.append((IMAGES / "sign.jpg", lambda im: mark_full(im, SIGN_WIDTH)))
 
     process = IMAGES / "process"
