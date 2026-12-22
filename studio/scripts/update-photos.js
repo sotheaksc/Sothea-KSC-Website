@@ -1,6 +1,8 @@
 // Sends the website's photos to Sanity: the marked (សធ) versions of every photo
 // already in Sanity, plus the new products and categories in
-// tools/photos/catalog.json.
+// tools/photos/catalog.json. It also applies the catalog's category merges,
+// its "customOrder" ticks, its photo order for the catalog products, and
+// deletes the products listed in "removeProducts".
 //
 // Run from the studio folder:
 //   npm run update-photos            (makes the changes)
@@ -65,17 +67,23 @@ function newImage(id, index) {
 }
 
 async function main() {
-  const report = {photos: 0, products: 0, categories: 0, skipped: []}
+  const report = {photos: 0, products: 0, categories: 0, merged: 0, reordered: 0, removed: 0, skipped: []}
+  const removing = new Set(catalog.removeProducts || [])
   const tx = client.transaction()
 
   // 1. Existing products: replace each photo with its marked version.
   const products = await client.fetch(
     `*[_type == "product" && !(_id in path("drafts.**"))]{_id, images[]{..., asset->{_id, originalFilename}}}`,
   )
+  const swapped = new Map() // product id -> [{image, filename}] after the swap
   for (const product of products) {
-    const images = []
-    for (const image of product.images || []) images.push(await swapAsset(image, report))
-    tx.patch(product._id, (p) => p.set({images}))
+    if (removing.has(product._id)) continue
+    const entries = []
+    for (const image of product.images || []) {
+      entries.push({image: await swapAsset(image, report), filename: image?.asset?.originalFilename})
+    }
+    swapped.set(product._id, entries)
+    tx.patch(product._id, (p) => p.set({images: entries.map((e) => e.image)}))
   }
 
   // 2. Page photos: craft photos and the shop sign.
@@ -90,6 +98,13 @@ async function main() {
     const patch = {techniques}
     if (settings.signImage?.asset) patch.signImage = await swapAsset(settings.signImage, report)
     tx.patch('siteSettings', (p) => p.set(patch))
+  }
+
+  // 2b. Products taken off the website for good (and any unpublished drafts of them).
+  for (const id of removing) {
+    if (products.some((p) => p._id === id)) report.removed += 1
+    tx.delete(id)
+    tx.delete(`drafts.${id}`)
   }
 
   // 3. New categories.
@@ -108,6 +123,26 @@ async function main() {
     })
   }
 
+  // 3b. Category merges: rename the kept category and move the products over.
+  // The emptied category is left in place; the website hides categories with no products.
+  for (const merge of catalog.categoryMerges || []) {
+    tx.patch(merge.into, (p) =>
+      p.set({
+        name: {_type: 'localeString', en: merge.en, km: merge.km},
+        key: {_type: 'slug', current: merge.key},
+      }),
+    )
+    categoryIds[merge.key] = merge.into
+    const moving = await client.fetch(
+      `*[_type == "product" && !(_id in path("drafts.**")) && category._ref in $from]._id`,
+      {from: merge.from},
+    )
+    for (const id of moving) {
+      tx.patch(id, (p) => p.set({category: {_type: 'reference', _ref: merge.into}}))
+      report.merged += 1
+    }
+  }
+
   // 4. New products.
   const existingIds = new Set(products.map((p) => p._id))
   for (const product of catalog.newProducts) {
@@ -118,6 +153,7 @@ async function main() {
       images.push(newImage(await upload(file), index))
     }
     if (!existingIds.has(product.id)) report.products += 1
+    const flags = {customOrder: product.customOrder === true}
     tx.createIfNotExists({
       _id: product.id,
       _type: 'product',
@@ -126,12 +162,31 @@ async function main() {
       category: {_type: 'reference', _ref: categoryIds[product.cat]},
       images,
       order: product.order,
+      ...flags,
     })
+    if (existingIds.has(product.id)) {
+      tx.patch(product.id, (p) => p.set(flags))
+      // Put its photos in the catalog's order (matched by file name). Any photo
+      // added later in Sanity keeps its place after these.
+      const current = swapped.get(product.id) || []
+      const wanted = product.photos.map(([, name]) => `${name}.jpg`)
+      const rank = (entry) => {
+        const i = wanted.indexOf(entry.filename)
+        return i === -1 ? wanted.length : i
+      }
+      const sorted = [...current].sort((a, b) => rank(a) - rank(b))
+      if (sorted.some((entry, i) => entry !== current[i])) {
+        report.reordered += 1
+        tx.patch(product.id, (p) => p.set({images: sorted.map((e) => e.image)}))
+      }
+    }
   }
 
   console.log(`${DRY ? '[dry run] ' : ''}${report.photos} photos replaced with marked versions`)
   console.log(`${report.products} new products, ${report.categories} new categories`)
-  console.log(`${uploaded.size} photo files ${DRY ? 'would be' : 'were'} uploaded`)
+  console.log(`${report.merged} products moved to a merged category, ${report.reordered} photo orders changed`)
+  console.log(`${report.removed} products removed`)
+  console.log(`${uploaded.size} photo files checked (Sanity keeps one copy of identical photos)`)
   if (report.skipped.length) console.log('Not found in the website folder, left as is:', report.skipped)
 
   if (DRY) return
