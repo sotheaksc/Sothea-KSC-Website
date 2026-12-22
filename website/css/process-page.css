@@ -13,6 +13,10 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--wall);
   color: var(--ink);
@@ -376,6 +380,12 @@ html[lang="km"] .pb-cta h2 {
 }
 
 /* ---------- Footer ---------- */
+/* The page content grows so the footer always sits at the bottom of the
+   screen, even on short pages like the blog list. */
+body > main {
+  flex: 1 0 auto;
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   background: var(--paper);
