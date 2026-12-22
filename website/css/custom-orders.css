@@ -1,0 +1,33 @@
+/* Custom orders: a short row of made-to-order pieces, between Services and
+   the Collection. The cards reuse the collection's .item styles, so both
+   sections look and behave the same. */
+
+.custom-orders {
+  background: var(--wall);
+}
+
+.co-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 24px;
+}
+
+.co-cta {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .co-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .co-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
