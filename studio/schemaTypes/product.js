@@ -33,6 +33,13 @@ export const product = defineType({
       validation: (rule) => rule.required().min(1),
     }),
     defineField({
+      name: 'customOrder',
+      title: 'Show in Custom orders / បង្ហាញក្នុងផ្នែកការកុម្ម៉ង់ពិសេស',
+      type: 'boolean',
+      description: 'Tick to also show this piece in the Custom orders section on the homepage.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'order',
       title: 'Order on the page',
       type: 'number',
